@@ -64,9 +64,10 @@ func FromString(str string, opts ...EdurOption) (EditDuration, error) {
 	return ed, nil
 }
 
-func FromFloat64(totalDiration float64, opts ...EdurOption) (EditDuration, error) {
+func FromFloat64(totalDiration float64, opts ...EdurOption) EditDuration {
 	floatStr := fmt.Sprintf("%v", totalDiration)
-	return FromString(floatStr, opts...)
+	ed, _ := FromString(floatStr, opts...)
+	return ed
 }
 
 /////////////GETTERS
@@ -204,11 +205,11 @@ func fillFromBlocksSeconds(ed EditDuration, blocks []string) EditDuration {
 		return ed
 	}
 	hours := secRaw / (secondsPerHour)
-	for secRaw > secondsPerHour {
+	for secRaw >= secondsPerHour {
 		secRaw -= secondsPerHour
 	}
 	minutes := secRaw / secondsPerMinute
-	for secRaw > secondsPerMinute {
+	for secRaw >= secondsPerMinute {
 		secRaw -= secondsPerMinute
 	}
 	seconds := secRaw
@@ -278,7 +279,6 @@ func countFrames(ed EditDuration) (int, int) {
 	framesTotal := 0
 	frame := 0
 	milliseconds := ed.SecondsTotal - float64(int(ed.SecondsTotal))
-	fmt.Println("ms", milliseconds)
 	for t := 0.0; t < ed.SecondsTotal; t += ed.FrameDuration {
 		framesTotal++
 	}

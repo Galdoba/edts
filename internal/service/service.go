@@ -99,13 +99,13 @@ func (srv *Service) Run() error {
 						panic(9)
 					}
 					fmt.Printf("failed to react: %v\n", err)
-					if errPublish := events.PublishNewEvent("unexpected_service_error", payload.String("error", err.Error()), payload.String("event_path", path)); err != nil {
+					if errPublish := events.PublishNewEvent("unexpected_service_error", payload.String("error", err.Error()), payload.String("event_path", path)); errPublish != nil {
 						s := fmt.Sprintf("failed to publish:\n err: %v", err)
-						fmt.Println(errPublish)
+						fmt.Println("publish err:", errPublish)
 						panic(s)
 					}
 					failcount++
-					time.Sleep(10)
+					time.Sleep(10 * time.Second)
 					if failcount > 999 {
 						panic("failcount 1000")
 					}
