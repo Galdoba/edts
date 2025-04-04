@@ -64,9 +64,11 @@ func (s *Subtitles) evaluate() {
 				errors = append(errors, fmt.Errorf("entry %v have empty text in line %v", entry.Id, l+1))
 				continue
 			}
-			colored, bad := textfile.ColorizeLine(line)
+			colorized, bad := textfile.ColorizeLine(line)
 			if bad > 0 {
-				errors = append(errors, fmt.Errorf("entry %v have %v bad symbols in line %v:\n%v", entry.Id, bad, l+1, colored))
+				errors = append(errors, fmt.Errorf("entry %v have %v bad symbols in line %v:\n%v", entry.Id, bad, l+1, line))
+				fmt.Println(s.Name)
+				fmt.Println(colorized)
 				s.fixActions[actionFixBadLetter]++
 				continue
 			}
@@ -109,8 +111,8 @@ func (st *Subtitles) Parse(lines []string) error {
 		line = strings.TrimSpace(line)
 		switch inEntry {
 		case false:
-			if l == 0 {
-				line = "1" //TODO: нужно читать файл как UTF-8 чтобы не было этих костылей
+			if strings.EqualFold(line, "\ufeff1") { //TODO: разобраться с чтением файлов если там есть BOM
+				line = "1"
 			}
 			if n, err := strconv.Atoi(line); err == nil {
 				activeEntry = Entry{}
@@ -145,6 +147,7 @@ func (st *Subtitles) Parse(lines []string) error {
 		}
 
 	}
+
 	return nil
 }
 
