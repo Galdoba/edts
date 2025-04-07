@@ -53,7 +53,7 @@ func Run() *cli.Command {
 			atempted.SetDelay(time.Millisecond * time.Duration(config.delay))
 			// events.SetOutbox(config.outbox)
 			events.SetupPublisher(c.App.Name, config.outbox)
-			if err := events.PublishNewEvent(events.SERVICE_STARTED); err != nil {
+			if err := events.PublishNewEvent(events.MODULE_STARTED); err != nil {
 				fmt.Fprintf(os.Stderr, "%v\n", err)
 			}
 			database = db.Create(config.storageFile, "directory")

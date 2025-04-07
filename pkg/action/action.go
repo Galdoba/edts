@@ -57,7 +57,6 @@ func (a *Action) ExecByTrigger(e events.Event) (bool, error) {
 	for _, trigger := range a.Triggers {
 		if eType == trigger {
 			a.TriggerEvent = e
-
 			switch filterArgs(a, Trigger_Argument) {
 			case nil:
 				return true, a.Function()

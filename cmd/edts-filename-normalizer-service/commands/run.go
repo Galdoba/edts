@@ -52,7 +52,7 @@ func Run() *cli.Command {
 			events.Subscribtions(appName)
 			events.SetupPublisher(c.App.Name, config.outbox)
 			//START
-			if err := events.PublishNewEvent(events.SERVICE_STARTED); err != nil {
+			if err := events.PublishNewEvent(events.MODULE_STARTED); err != nil {
 				fmt.Fprintf(os.Stderr, "%v----\n", err)
 			}
 

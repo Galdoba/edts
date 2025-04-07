@@ -51,7 +51,7 @@ func Run() *cli.Command {
 			events.SetupPublisher(c.App.Name, configLocal.Outbox)
 
 			client := client.NewClient(configLocal)
-			if err := events.PublishNewEvent("client started"); err != nil {
+			if err := events.PublishNewEvent(events.MODULE_STARTED); err != nil {
 				fmt.Fprintf(os.Stderr, "%v\n", err)
 			}
 			// //fmt.Println(config)

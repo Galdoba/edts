@@ -87,7 +87,7 @@ func Run() *cli.Command {
 			if err := srv.AddReaction(action_name_publish_path, publishAction); err != nil {
 				return err
 			}
-			if err := events.PublishNewEvent(events.SERVICE_STARTED); err != nil {
+			if err := events.PublishNewEvent(events.MODULE_STARTED); err != nil {
 				fmt.Fprintf(os.Stderr, "%v\n", err)
 			}
 			return srv.Run()
@@ -136,7 +136,6 @@ func update_spreadsheet_file(args ...interface{}) error {
 		case nil:
 			return nil
 		default:
-			fmt.Printf("update atempt %v: %v\n", errCount+1, err)
 			errCount++
 			if errCount > 10 {
 				return err

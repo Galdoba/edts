@@ -9,7 +9,7 @@ const (
 	FILE_MODIFIED            = "file_modified"
 	FILE_REMOVED             = "file_removed"
 	FILENAME_NORMALIZED      = "filename_normalized"
-	SERVICE_STARTED          = "service_started"
+	MODULE_STARTED           = "module_started"
 	TRANSFERT_COMPLETE       = "transfert_complete"
 	WORKSHEET_UPDATED        = "worksheet_updated"
 	WORKSHEET_FETCH_REQUSTED = "worksheet_fetch_requsted"
