@@ -68,11 +68,11 @@ func Run() *cli.Command {
 			updateAction := action.New(action_name_update, update_spreadsheet_file)
 			updateAction.EnrichWith(
 				action.Cooldown(float64(config.cooldown)),
-				action.Triggers([]string{events.WORKSHEET_UPDATE_REQUSTED}),
+				action.Triggers([]string{events.WORKSHEET_FETCH_REQUSTED}),
 			)
 			publishAction := action.New(action_name_publish_path, publish_project_path_to_spreadsheet)
 			publishAction.EnrichWith(
-				action.Triggers([]string{events.PUBLISH_PATH_REQUSTED}),
+				action.Triggers([]string{events.WORKSHEET_WRITE_REQUSTED}),
 			)
 			//MAIN ACTION
 			srv = service.New(c.App.Name,
@@ -81,7 +81,7 @@ func Run() *cli.Command {
 				service.WithConfig(cfg),
 			)
 			//REACTIONS
-			if err := srv.AddReaction(events.WORKSHEET_UPDATE_REQUSTED, updateAction); err != nil {
+			if err := srv.AddReaction(events.WORKSHEET_FETCH_REQUSTED, updateAction); err != nil {
 				return err
 			}
 			if err := srv.AddReaction(action_name_publish_path, publishAction); err != nil {

@@ -51,10 +51,10 @@ type sourceFile struct {
 }
 
 func (cl *clientModel) Request_TableDB_Update() {
-	events.PublishNewEvent(events.WORKSHEET_UPDATE_REQUSTED)
+	events.PublishNewEvent(events.WORKSHEET_FETCH_REQUSTED)
 }
 
 func (cl *clientModel) Request_Path_To_Table(msg teamsg.PathToSpreadsheetRequestedMsg) {
 	projectPath := string(msg)
-	events.PublishNewEvent(events.PUBLISH_PATH_REQUSTED, payload.String(payload.PATH, projectPath))
+	events.PublishNewEvent(events.WORKSHEET_WRITE_REQUSTED, payload.String(payload.PATH, projectPath))
 }

@@ -208,7 +208,7 @@ func subscribtions() map[string][]string {
 		case definitions.SERVICE_FILENAME_NORMALIZER:
 			subscribtions[name] = []string{events.FILE_CREATED}
 		case definitions.SERVICE_SPREADSHEET_TRACKER:
-			subscribtions[name] = []string{events.WORKSHEET_UPDATE_REQUSTED, events.PUBLISH_PATH_REQUSTED}
+			subscribtions[name] = []string{events.WORKSHEET_FETCH_REQUSTED, events.WORKSHEET_WRITE_REQUSTED}
 		case definitions.CLIENT_PROJECT_MANAGER:
 			subscribtions[name] = []string{events.WORKSHEET_UPDATED}
 

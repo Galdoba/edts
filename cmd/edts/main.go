@@ -25,6 +25,7 @@ func main() {
 		commands.Config(),
 		commands.Install(),
 		commands.Run(),
+		commands.Stats(),
 	}
 
 	//ПО ОКОНЧАНИЮ ДЕЙСТВИЯ

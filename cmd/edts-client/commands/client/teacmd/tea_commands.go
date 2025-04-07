@@ -30,7 +30,7 @@ func UpdateRowsCmd() tea.Cmd {
 
 func RequestSpreadsheetUpdate() tea.Cmd {
 	return func() tea.Msg {
-		return teamsg.SpreadsheetUpdateRequestedMsg(events.WORKSHEET_UPDATE_REQUSTED)
+		return teamsg.SpreadsheetUpdateRequestedMsg(events.WORKSHEET_FETCH_REQUSTED)
 	}
 }
 
