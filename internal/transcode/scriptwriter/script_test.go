@@ -22,5 +22,7 @@ func TestNew(t *testing.T) {
 	sc, err := New(&prj, 0)
 	fmt.Println(err)
 	fmt.Println(sc.Commands["video"])
+	fmt.Println("==============")
+	fmt.Println(sc.Commands["audio"])
 
 }

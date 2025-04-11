@@ -2,12 +2,8 @@ package scriptwriter
 
 import (
 	"fmt"
-	"strings"
 
 	"github.com/Galdoba/edts/internal/transcode"
-	"github.com/Galdoba/edts/internal/transcode/product"
-	"github.com/Galdoba/edts/pkg/edur"
-	"github.com/Galdoba/edts/pkg/ump"
 )
 
 const (
@@ -16,6 +12,8 @@ const (
 	key_outbase     = "OUTBASE"
 	key_video_size  = "SIZE"
 	key_fc_scale    = "FC_SCALE"
+	key_fc_amerge   = "AMERGE"
+	key_out_layout  = "OUT_LAYOUT"
 )
 
 type Script struct {
@@ -23,6 +21,7 @@ type Script struct {
 	Priority         int
 	Values           map[string]string
 	Parameters_Video *VideoInfo
+	Parameters_Audio []*AudioInfo
 	Commands         map[string]string
 }
 
@@ -38,10 +37,21 @@ func New(prj *transcode.Project, i int) (*Script, error) {
 	if vi.Err != nil {
 		return nil, vi.Err
 	}
+	aiAll := collectAudioInfo(prj.TargetProducts[i])
+	if err := injectFromVideo(aiAll, vi); err != nil {
+		return nil, err
+	}
+
 	sc.Values[key_fc_scale] = vi.Demands[key_fc_scale]
 	sc.Values[key_video_size] = vi.Demands[key_video_size]
+	for i, ai := range aiAll {
+		sc.Values[fmt.Sprintf("%v_%v", key_fc_amerge, i)] = ai.Demands[key_fc_amerge]
+		sc.Values[fmt.Sprintf("%v_%v", key_out_layout, i)] = ai.Demands[key_out_layout]
+	}
 	sc.Parameters_Video = vi
+	sc.Parameters_Audio = aiAll
 	sc.Commands["video"] = generateVideoCommand(&sc)
+	sc.Commands["audio"] = generateAudioCommand(&sc)
 
 	return &sc, nil
 }
@@ -56,74 +66,6 @@ type VideoInfo struct {
 	Height          int
 	Demands         map[string]string
 	Err             error
-}
-
-func collectVideoInfo(req *product.ProductRequest) *VideoInfo {
-	vi := VideoInfo{}
-	vi.Demands = make(map[string]string)
-	dataCollected := false
-	for _, sourceName := range req.SourceFiles {
-		mp := ump.NewProfile()
-		path := req.SourceDir + sourceName
-		vi.Source = path
-		vi.Err = mp.ConsumeFile(path)
-		if vi.Err != nil {
-			return &vi
-		}
-		for _, stream := range mp.Streams {
-			if stream.Codec_type != ump.CODEC_TYPE_VIDEO {
-				continue
-			}
-			if dataCollected {
-				vi.Err = fmt.Errorf("multiple video streams found")
-				return &vi
-			}
-			vi.FPS = stream.Fps()
-			vi.InitialDuration = stream.DurationSeconds()
-			vi.TargetDuration = calculateTargetDuration(vi.InitialDuration, vi.FPS)
-			vi.Width = stream.Width
-			vi.Height = stream.Height
-			vi.Demands[key_fc_scale] = fc_scale(vi.Width, vi.Height)
-			vi.Demands[key_video_size] = size(vi.Width, vi.Height)
-			dataCollected = true
-		}
-	}
-	return &vi
-}
-
-func emulateVideoInfo(initialDuration, fps float64) *VideoInfo {
-	vi := VideoInfo{}
-	vi.InitialDuration = initialDuration
-	vi.FPS = fps
-	vi.TargetDuration = calculateTargetDuration(vi.InitialDuration, vi.FPS)
-	return &vi
-}
-
-func fc_scale(w, h int) string {
-	if w == 1920 && h == 1080 {
-		return ""
-	}
-	if isBetween(w, 1920, 2200) && isBetween(h, 800, 1200) {
-		return "scale=1920:-2,setsar=1/1,unsharp=3:3:0.3:3:3:0,pad=1920:1080:-1:-1,"
-	}
-	return "##scale unknown##"
-}
-
-func size(w, h int) string {
-	if isBetween(w, 1920, 2200) && isBetween(h, 800, 1200) {
-		return "HD"
-	}
-	return "##size unknown##"
-}
-
-func isBetween(val, min, max int) bool {
-	if val < min {
-		return false
-	}
-	if val > max {
-		return false
-	}
-	return true
 }
 
 /*
@@ -147,17 +89,3 @@ fflite -r 25 -i ${FILE} \
   -map "[video_pr]" -c:v libx264 -x264opts interlaced=1 -preset superfast -pix_fmt yuv420p  -b:v 2000k -maxrate 2000k -map_metadata -1 -map_chapters -1 ${DESTINATION}/${OUTBASE}${SIZE}_proxy.mp4  \
 
 */
-
-func sizeFromDemands(demands map[string]string) string {
-	for _, val := range demands {
-		if strings.HasPrefix(val, "HD") {
-			return "HD"
-		}
-	}
-	return "UNKNOWN"
-}
-
-func calculateTargetDuration(initialDuration, fps float64) float64 {
-	dur := edur.FromFloat64((initialDuration / fps) * 25.0)
-	return dur.SecondsFl64()
-}
