@@ -32,7 +32,7 @@ func GenerateBashScript(prj *transcode.Project, reqNum int) (string, error) {
 	}
 	fmt.Println(sc.StreamCount)
 	fmt.Println(sc.ChannelSlice)
-	panic("после получения схемы если в ней есть ошибка - просто выходим и принтуем в проект, если ошибки нет собираем скрипт")
+	//panic("после получения схемы если в ней есть ошибка - просто выходим и принтуем в проект, если ошибки нет собираем скрипт")
 	// switch len(req.SourceFiles) {
 	// case 1:
 	// 	fmt.Println(req.SourceFiles)
@@ -41,55 +41,55 @@ func GenerateBashScript(prj *transcode.Project, reqNum int) (string, error) {
 	// 	fmt.Println(req.SourceFiles)
 	// 	fmt.Println("many bad")
 	// }
-
-	return "script text", fmt.Errorf("not done")
-
-	// pre := prj.TargetProducts[reqNum]
-	// if err := validateSchema(pre.Schema); err != nil {
-	// 	return "", err
-	// }
-	// text := "file name: " + scriptName(prj.ConfirmedBase) + "\n############################"
-	// text += fmt.Sprintf("%v\n", "#!/bin/bash")
-	// text += fmt.Sprintf("%v\n", "#")
-	// text += fmt.Sprintf("%v\n", "set -o nounset    # error when referencing undefined variable")
-	// text += fmt.Sprintf("%v\n", "set -o errexit    # exit when command fails")
-	// text += fmt.Sprintf("%v\n", "shopt -s extglob")
-	// text += fmt.Sprintf("%v\n", "shopt -s nullglob")
-	// text += fmt.Sprintf("%v\n", "#")
-	// text += fmt.Sprintf("%v\n", "PRIORITY=1")
-	// text += fmt.Sprintf("%v\n", "\n#PATH_DECLARATION")
-	// text += fmt.Sprintf(`EDIT_DIRECTORY="%v"`+"\n", prj.EditPath)
-	// text += fmt.Sprintf(`ARCHIVE_DIRECTORY="%v"`+"\n", prj.ArchivePath)
-	// text += fmt.Sprintf("%v\n", "\n\n#SOURCE_FILES_DECLARATION")
-	// for i := 0; i < len(pre.SourceFiles); i++ {
-	// 	text += fmt.Sprintf("SOURCE%v=\"%v\"", i+1, pre.SourceFiles[i])
-	// }
-	// text += fmt.Sprintf("%v\n", "\n\n#OUTPUT_TAGS_DECLARATION")
-	// fc_video, vTag, err := fc_video(pre)
-	// if err != nil {
-	// 	panic(err.Error())
-	// }
-	// text += fmt.Sprintf(`VIDEO="_%v"`, vTag) + "\n"
-	// langs := languageTags(pre.Schema)
-	// for i := 0; i < len(langs); i++ {
-	// 	text += fmt.Sprintf(`AUDIO_OUT%v="%v"`, i+1, langs[i])
-	// }
-	// text += fmt.Sprintf("%v\n", "\n\n#FILTER_COMPLEX_DECLARATION")
-
-	// fc_audio := fmt.Sprintf("aresample=48000,atempo(%v/%v)", pre.InitialDuration, pre.TargetDuration)
-
-	// fmt.Println("++++++++++++", pre.Schema.Notes)
-	// for _, note := range pre.Schema.Notes {
-	// 	if note == product.REQUEST_TYPE_11A2 {
-	// 		fc_audio = "[0:a:0][0:a:1]amerge=inputs=2,channelmap=channel_layout=stereo," + fc_audio + ",asplit=2[arus][arus_pr]"
-	// 	}
-	// }
-	// text += fmt.Sprintf("%v\n", "FC_VIDEO="+fmt.Sprintf(`"%v"`, fc_video))
-	// text += fmt.Sprintf("%v\n", "FC_AUDIO="+fmt.Sprintf(`"%v"`, fc_audio))
-	// fmt.Println(text)
-
-	// panic(9)
-
+	fmt.Println(sc)
+	//return "script text", fmt.Errorf("not done")
+	//
+	pre := prj.TargetProducts[reqNum]
+	if err := validateSchema(pre.Schema); err != nil {
+		return "", err
+	}
+	text := "file name: " + scriptName(prj.ConfirmedBase) + "\n############################"
+	text += fmt.Sprintf("%v\n", "#!/bin/bash")
+	text += fmt.Sprintf("%v\n", "#")
+	text += fmt.Sprintf("%v\n", "set -o nounset    # error when referencing undefined variable")
+	text += fmt.Sprintf("%v\n", "set -o errexit    # exit when command fails")
+	text += fmt.Sprintf("%v\n", "shopt -s extglob")
+	text += fmt.Sprintf("%v\n", "shopt -s nullglob")
+	text += fmt.Sprintf("%v\n", "#")
+	text += fmt.Sprintf("%v\n", "PRIORITY=1")
+	text += fmt.Sprintf("%v\n", "\n#PATH_DECLARATION")
+	text += fmt.Sprintf(`EDIT_DIRECTORY="%v"`+"\n", prj.EditPath)
+	text += fmt.Sprintf(`ARCHIVE_DIRECTORY="%v"`+"\n", prj.ArchivePath)
+	text += fmt.Sprintf("%v\n", "\n\n#SOURCE_FILES_DECLARATION")
+	for i := 0; i < len(pre.SourceFiles); i++ {
+		text += fmt.Sprintf("SOURCE%v=\"%v\"", i+1, pre.SourceFiles[i])
+	}
+	text += fmt.Sprintf("%v\n", "\n\n#OUTPUT_TAGS_DECLARATION")
+	fc_video, vTag, err := fc_video(pre)
+	if err != nil {
+		panic(err.Error())
+	}
+	text += fmt.Sprintf(`VIDEO="_%v"`, vTag) + "\n"
+	langs := languageTags(pre.Schema)
+	for i := 0; i < len(langs); i++ {
+		text += fmt.Sprintf(`AUDIO_OUT%v="%v"`, i+1, langs[i])
+	}
+	text += fmt.Sprintf("%v\n", "\n\n#FILTER_COMPLEX_DECLARATION")
+	//
+	fc_audio := fmt.Sprintf("aresample=48000,atempo(%v/%v)", pre.InitialDuration, pre.TargetDuration)
+	//
+	fmt.Println("++++++++++++", pre.Schema.Notes)
+	for _, note := range pre.Schema.Notes {
+		if note == product.REQUEST_TYPE_11A2 {
+			fc_audio = "[0:a:0][0:a:1]amerge=inputs=2,channelmap=channel_layout=stereo," + fc_audio + ",asplit=2[arus][arus_pr]"
+		}
+	}
+	text += fmt.Sprintf("%v\n", "FC_VIDEO="+fmt.Sprintf(`"%v"`, fc_video))
+	text += fmt.Sprintf("%v\n", "FC_AUDIO="+fmt.Sprintf(`"%v"`, fc_audio))
+	fmt.Println(text)
+	//
+	panic(9)
+	//
 	// text += "\n------------------------------------"
 	// text += "\nProject Data: "
 	// text += "\nDesc: " + pre.Desc

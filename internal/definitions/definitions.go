@@ -12,6 +12,7 @@ const (
 	SERVICE_SPREADSHEET_TRACKER = "edts-spreadsheet-tracker-service"
 	UTILITY_KVAL                = "edts-kval-utility"
 	UTILITY_EVENT_MANAGER       = "edts-event-manager"
+	UTILITY_SCRIPT_WRITER       = "edts-script-writer"
 )
 
 func Version(app string) string {
@@ -40,6 +41,6 @@ func AppsList() []string {
 		SERVICE_EVENT_BROKER,
 		SERVICE_FILENAME_NORMALIZER,
 		SERVICE_SPREADSHEET_TRACKER,
-		//UTILITY_KVAL,
+		UTILITY_SCRIPT_WRITER,
 	}
 }

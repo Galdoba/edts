@@ -171,7 +171,7 @@ func servicePaths() map[string]map[string]string {
 			pathsMap[name] = make(map[string]string)
 			pathsMap[name][KEY_INBOX] = edtspath.Inbox(name)
 			pathsMap[name][KEY_OUTBOX] = edtspath.Outbox(name)
-		case definitions.SERVICE_DIRECTORY_TRACKER, definitions.SERVICE_SPREADSHEET_TRACKER, definitions.CLIENT_PROJECT_MANAGER:
+		case definitions.SERVICE_DIRECTORY_TRACKER, definitions.SERVICE_SPREADSHEET_TRACKER, definitions.CLIENT_PROJECT_MANAGER, definitions.UTILITY_SCRIPT_WRITER:
 			pathsMap[name] = make(map[string]string)
 			pathsMap[name][KEY_INBOX] = edtspath.Inbox(name)
 			pathsMap[name][KEY_OUTBOX] = edtspath.Outbox(name)
@@ -195,6 +195,10 @@ func serviceStringValues(cfg *MasterConfig) map[string]map[string]string {
 			fileMap[name][KEY_DB_FILEPATH] = cfg.Service_Paths[name][KEY_STORAGE] + "spreadsheet_data.json"
 			fileMap[name][Key_Spreadsheet_ID] = "1Waa58usrgEal2Da6tyayaowiWujpm0rzd06P5ASYlsg"
 			fileMap[name][Key_Spreadsheet_Name] = "График работ 2.0"
+		case definitions.UTILITY_SCRIPT_WRITER:
+			fileMap[name] = make(map[string]string)
+			fileMap[name][KEY_EXEC_DIR] = globalPathsMap()[Path_EDTS_IN]
+			fileMap[name][KEY_SOURCE_DIR] = cfg.Service_Paths[definitions.CLIENT_PROJECT_MANAGER][KEY_STORAGE]
 		}
 	}
 	return fileMap

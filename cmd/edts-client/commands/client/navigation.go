@@ -206,7 +206,7 @@ func (cl *clientModel) changeConfirmedbase() error {
 	editPath, archivePath := helpers.OutPaths(cl.data.SelectedProject)
 	cl.data.SelectedProject.EditPath = editPath
 	cl.data.SelectedProject.ArchivePath = archivePath
-	events.PublishNewEvent("project_changed",
+	events.PublishNewEvent(events.PROJECT_MODIFIED,
 		payload.String("project", cl.data.SelectedProject.FileKey),
 		payload.String("confirmed_base", cl.data.SelectedProject.ConfirmedBase),
 		payload.String("edit_path", cl.data.SelectedProject.EditPath),

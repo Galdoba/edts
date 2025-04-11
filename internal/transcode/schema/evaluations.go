@@ -58,7 +58,7 @@ func fullMatch(long, short []int) bool {
 
 // ////////////////////////////////////////////////
 func (sc *Schema) assesTask() {
-	panic("структурировать алгоритм по сборке схемы. Вычистить это мусорокод!!!!!!!!!")
+	//panic("структурировать алгоритм по сборке схемы. Вычистить это мусорокод!!!!!!!!!")
 	switch sc.Task {
 	case TASK_FILM, TASK_TRL:
 		sc.OUTPUT_VIDEO = true
