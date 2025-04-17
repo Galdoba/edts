@@ -3,7 +3,7 @@ module github.com/Galdoba/edts
 go 1.23.1
 
 require (
-	github.com/Galdoba/devtools v0.0.0-20241115061951-8cc7480bf91b
+	github.com/Galdoba/devtools v0.0.0-20250409033950-2499c3f8c409
 	github.com/charmbracelet/bubbles v0.20.0
 	github.com/charmbracelet/bubbletea v1.3.0
 	github.com/charmbracelet/lipgloss v1.0.0

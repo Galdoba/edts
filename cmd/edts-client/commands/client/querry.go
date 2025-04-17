@@ -9,7 +9,8 @@ import (
 	"github.com/Galdoba/edts/cmd/edts-client/commands/client/tiler"
 	"github.com/Galdoba/edts/internal/btblocks/querry"
 	"github.com/Galdoba/edts/internal/transcode"
-	"github.com/Galdoba/edts/internal/transcode/product"
+
+	//	"github.com/Galdoba/edts/internal/transcode/product"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 )
@@ -95,23 +96,23 @@ func NewProjectKeySelection(prj *transcode.Project) *SingleQuerry {
 	return &sq
 }
 
-func NewProject_AddTarget(prj *transcode.Project) *SingleQuerry {
-	sq := SingleQuerry{}
-	curs := querry.DefaultCursor
-	curs.Active = ">>"
-	curs.Passive = "  "
-	qm := querry.New(
-		querry.WithTitle(curs.Passive+curs.Passive+Querry_TargetType),
-		querry.WithItems(querry.KeysToItems(product.REQUEST_TYPE_FILM, product.REQUEST_TYPE_TRL)...),
-		querry.WithHeader(newQuerryHeader()),
-		querry.WithGaps(1, 1, 0, 0),
-		querry.WithCursor(curs),
-		querry.WithResponseMethod(querry.Single),
-	)
-	sq.Querry = &qm
-	sq.InitialState = prj.ConfirmedBase
-	return &sq
-}
+// func NewProject_AddTarget(prj *transcode.Project) *SingleQuerry {
+// 	sq := SingleQuerry{}
+// 	curs := querry.DefaultCursor
+// 	curs.Active = ">>"
+// 	curs.Passive = "  "
+// 	qm := querry.New(
+// 		querry.WithTitle(curs.Passive+curs.Passive+Querry_TargetType),
+// 		querry.WithItems(querry.KeysToItems(product.REQUEST_TYPE_FILM, product.REQUEST_TYPE_TRL)...),
+// 		querry.WithHeader(newQuerryHeader()),
+// 		querry.WithGaps(1, 1, 0, 0),
+// 		querry.WithCursor(curs),
+// 		querry.WithResponseMethod(querry.Single),
+// 	)
+// 	sq.Querry = &qm
+// 	sq.InitialState = prj.ConfirmedBase
+// 	return &sq
+// }
 
 func NewProject_SetSources(cl *clientModel) *MultipleQuerry {
 

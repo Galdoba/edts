@@ -8,29 +8,28 @@ import (
 
 	"github.com/Galdoba/edts/internal/db"
 	"github.com/Galdoba/edts/internal/db/worksheet"
-	"github.com/Galdoba/edts/internal/transcode/product"
 	"github.com/Galdoba/edts/pkg/translit"
 )
 
 type Project struct {
-	FileKey                string                    `json:"Key"`                           //название для файла проекта
-	Title                  string                    `json:"Title"`                         //название из таблицы
-	Agent                  string                    `json:"Agent"`                         //Контрагент из таблицы
-	DateBlock              string                    `json:"Publication Date"`              //Блок даты/агента из таблицы
-	Comment                string                    `json:"Comment"`                       //Блок даты/агента из таблицы
-	EditingTargetDirectory string                    `json:"Editing Target Directory"`      //Блок даты/агента из таблицы
-	ProjectType            []string                  `json:"Project Type"`                  //тип проекта: фильм/сериал/трейлер
-	PossibleBase           []string                  `json:"Base Variants"`                 //Возможные названия после транслита
-	ConfirmedBase          string                    `json:"Confirmed Base"`                //Подтвержденное название после транслита
-	Season                 string                    `json:"Season,omitempty"`              //сезон (опционально)
-	Episode                string                    `json:"Episode,omitempty"`             //эпизод (опционально)
-	SourceMap              map[string]string         `json:"Purpose to Source files"`       //Исходники - что из чего считаем
-	EditPath               string                    `json:"Product Destination Derictory"` //Куда считаем
-	ArchivePath            string                    `json:"Source Archive Derictory"`      //Куда складываем исходники после просчета
-	PriorityScore          int                       `json:"Transcode Priority Score"`      //Приоритет (чем больше тем важнее)
-	Status                 int                       `json:"Status Code"`
-	StatusStr              string                    `json:"Status"`
-	TargetProducts         []*product.ProductRequest `json:"Requested Products"`
+	FileKey                string            `json:"Key"`                           //название для файла проекта
+	Title                  string            `json:"Title"`                         //название из таблицы
+	Agent                  string            `json:"Agent"`                         //Контрагент из таблицы
+	DateBlock              string            `json:"Publication Date"`              //Блок даты/агента из таблицы
+	Comment                string            `json:"Comment"`                       //Блок даты/агента из таблицы
+	EditingTargetDirectory string            `json:"Editing Target Directory"`      //Блок даты/агента из таблицы
+	ProjectType            []string          `json:"Project Type"`                  //тип проекта: фильм/сериал/трейлер
+	PossibleBase           []string          `json:"Base Variants"`                 //Возможные названия после транслита
+	ConfirmedBase          string            `json:"Confirmed Base"`                //Подтвержденное название после транслита
+	Season                 string            `json:"Season,omitempty"`              //сезон (опционально)
+	Episode                string            `json:"Episode,omitempty"`             //эпизод (опционально)
+	SourceMap              map[string]string `json:"Purpose to Source files"`       //Исходники - что из чего считаем
+	EditPath               string            `json:"Product Destination Derictory"` //Куда считаем
+	ArchivePath            string            `json:"Source Archive Derictory"`      //Куда складываем исходники после просчета
+	PriorityScore          int               `json:"Transcode Priority Score"`      //Приоритет (чем больше тем важнее)
+	Status                 int               `json:"Status Code"`
+	StatusStr              string            `json:"Status"`
+	//	TargetProducts         []*product.ProductRequest `json:"Requested Products"`
 }
 
 func NewProject(sheetRow SheetRow) *Project {
@@ -77,12 +76,12 @@ func (pr *Project) Key() string {
 	return fmt.Sprintf("%v_%v", translit.String(pr.Title, translit.Short_SE_Form()), pr.DateBlock)
 }
 
-func (pr *Project) AddRequest(rType string) {
-	req := product.RequestNew(rType)
-	req.TargetDestination = pr.EditingTargetDirectory
+// func (pr *Project) AddRequest(rType string) {
+// 	req := product.RequestNew(rType)
+// 	req.TargetDestination = pr.EditingTargetDirectory
 
-	pr.TargetProducts = append(pr.TargetProducts, req)
-}
+// 	pr.TargetProducts = append(pr.TargetProducts, req)
+// }
 
 func edittingTarget(pubDate string) (string, error) {
 	re := regexp.MustCompile(`(\d\d).(\d\d).20(\d\d)`)

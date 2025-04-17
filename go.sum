@@ -6,6 +6,8 @@ github.com/ChimeraCoder/gojson v1.1.0 h1:/6S8djl/jColpJGTYniA3xrqJWuKeyEozzPtpr5
 github.com/ChimeraCoder/gojson v1.1.0/go.mod h1:nYbTQlu6hv8PETM15J927yM0zGj3njIldp72UT1MqSw=
 github.com/Galdoba/devtools v0.0.0-20241115061951-8cc7480bf91b h1:drwm5AoZQolz8U7AYd6TaCAEq87wIqPyt90ZRadmSyY=
 github.com/Galdoba/devtools v0.0.0-20241115061951-8cc7480bf91b/go.mod h1:cg9iGjz32mN/yfZjI86ZmlX/JSwhqmIKBYExieUaVNQ=
+github.com/Galdoba/devtools v0.0.0-20250409033950-2499c3f8c409 h1:IbPKS+8GpCDNQSFd/BsO54IPrM4xxe1Ki+XYOSOjqQI=
+github.com/Galdoba/devtools v0.0.0-20250409033950-2499c3f8c409/go.mod h1:cg9iGjz32mN/yfZjI86ZmlX/JSwhqmIKBYExieUaVNQ=
 github.com/atotto/clipboard v0.1.4 h1:EH0zSVneZPSuFR11BlR9YppQTVDbh5+16AmcJi4g1z4=
 github.com/atotto/clipboard v0.1.4/go.mod h1:ZY9tmq7sm5xIbd9bOK4onWV4S6X0u6GY7Vn0Yu86PYI=
 github.com/aymanbagabas/go-osc52/v2 v2.0.1 h1:HwpRHbFMcZLEVr42D4p7XBqjyuxQH5SMiErDT4WkJ2k=

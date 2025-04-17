@@ -12,7 +12,8 @@ import (
 	"github.com/Galdoba/edts/cmd/edts-client/commands/client/teacmd"
 	"github.com/Galdoba/edts/cmd/edts-client/commands/client/tiler"
 	"github.com/Galdoba/edts/internal/transcode"
-	"github.com/Galdoba/edts/internal/transcode/product"
+
+	//	"github.com/Galdoba/edts/internal/transcode/product"
 	"github.com/charmbracelet/bubbles/table"
 	tea "github.com/charmbracelet/bubbletea"
 )
@@ -121,71 +122,76 @@ func (ot *OrderTable) blockProjectCommon() [][]string {
 		data = append(data, []string{"", Field_Edit_Path, editPath, action})
 		data = append(data, []string{"", Field_Archive_Path, archivePath, ""})
 		data = append(data, []string{"", "", "", ""})
-		data = append(data, ot.blockProjectTargets()...)
+		//data = append(data, ot.blockProjectTargets()...)
 	}
+	data = append(data, ot.blockProjectTargets()...)
 	data = append(data, []string{"", "", "", ""})
 	return data
 }
 
 func (ot *OrderTable) blockProjectTargets() [][]string {
-	data := [][]string{}
-	data = append(data, []string{Block_Project_Product_Requests, "", "", Action_Add_TargetRequest})
-	switch len(ot.Source.TargetProducts) {
-	case 0:
-	default:
-		for i, tgt := range ot.Source.TargetProducts {
-			data = append(data, []string{fmt.Sprintf("t%v", i+1), Block_Key_RequestType, tgt.Type, ""})
-			switch len(tgt.SourceFiles) {
-			case 0:
-				data = append(data, []string{"", "нет задач", "", Action_Set_Sources})
-			default:
-				data = append(data, blockRequestSources(tgt)...)
-				data = append(data, []string{"", "", "", ""})
-			}
-
-		}
-	}
-
-	// switch len(ot.Source.TargetProducts) {
-	// case 0:
-	// 	data = append(data, []string{"", "", "", Action_Add_TargetRequest})
-	// }
-
-	return data
+	return append([][]string{}, []string{"#", "FIELD", "VALUE", "ACTION"})
 }
 
-func blockRequestSources(tgt *product.ProductRequest) [][]string {
-	data := [][]string{}
-	data = append(data, []string{"", Block_Key_RequestSources, "", Action_Set_Sources})
-	for i, src := range tgt.SourceFiles {
-		met := 0
-		for _, srcInfcollection := range tgt.TargetFileTypeToSources {
-			for _, srcInfo := range srcInfcollection {
-				if src == srcInfo.FileName {
-					met++
-				}
-			}
-		}
-		data = append(data, []string{fmt.Sprintf("  s%v", i+1), inUseString(met), src, ""})
-	}
-	data = append(data, blockRequestSchemma(tgt)...)
-	return data
-}
+// func (ot *OrderTable) blockProjectTargets() [][]string {
+// 	data := [][]string{}
+// 	data = append(data, []string{Block_Project_Product_Requests, "", "", Action_Add_TargetRequest})
+// 	switch len(ot.Source.TargetProducts) {
+// 	case 0:
+// 	default:
+// 		for i, tgt := range ot.Source.TargetProducts {
+// 			data = append(data, []string{fmt.Sprintf("t%v", i+1), Block_Key_RequestType, tgt.Type, ""})
+// 			switch len(tgt.SourceFiles) {
+// 			case 0:
+// 				data = append(data, []string{"", "нет задач", "", Action_Set_Sources})
+// 			default:
+// 				//data = append(data, blockRequestSources(tgt)...)
+// 				data = append(data, []string{"", "", "", ""})
+// 			}
 
-func blockRequestSchemma(tgt *product.ProductRequest) [][]string {
-	data := [][]string{}
-	action := ""
-	switch tgt.Schema.String() {
-	case "":
-		action = "Выбрать схему"
-	default:
-		action = "Изменить схему"
-	}
-	data = append(data, []string{"", Block_Key_RequestSchemma, "", ""})
-	data = append(data, []string{"", tgt.Schema.String(), "", action})
+// 		}
+// 	}
 
-	return data
-}
+// switch len(ot.Source.TargetProducts) {
+// case 0:
+// 	data = append(data, []string{"", "", "", Action_Add_TargetRequest})
+// }
+
+// 	return data
+// }
+
+// func blockRequestSources(tgt *product.ProductRequest) [][]string {
+// 	data := [][]string{}
+// 	data = append(data, []string{"", Block_Key_RequestSources, "", Action_Set_Sources})
+// 	for i, src := range tgt.SourceFiles {
+// 		met := 0
+// 		for _, srcInfcollection := range tgt.TargetFileTypeToSources {
+// 			for _, srcInfo := range srcInfcollection {
+// 				if src == srcInfo.FileName {
+// 					met++
+// 				}
+// 			}
+// 		}
+// 		data = append(data, []string{fmt.Sprintf("  s%v", i+1), inUseString(met), src, ""})
+// 	}
+// 	data = append(data, blockRequestSchemma(tgt)...)
+// 	return data
+// }
+
+// func blockRequestSchemma(tgt *product.ProductRequest) [][]string {
+// 	data := [][]string{}
+// 	action := ""
+// 	switch tgt.Schema.String() {
+// 	case "":
+// 		action = "Выбрать схему"
+// 	default:
+// 		action = "Изменить схему"
+// 	}
+// 	data = append(data, []string{"", Block_Key_RequestSchemma, "", ""})
+// 	data = append(data, []string{"", tgt.Schema.String(), "", action})
+
+// 	return data
+// }
 
 func (ot *OrderTable) setCursor() {
 	ot.Table.SetCursor(len(ot.Table.Rows()) - 1)
