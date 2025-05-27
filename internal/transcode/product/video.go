@@ -1,14 +1,21 @@
 package product
 
-import "fmt"
+import (
+	"fmt"
+	"path/filepath"
+
+	"github.com/Galdoba/edts/pkg/ump"
+)
 
 type Video struct {
 	SourceNumber   int
 	SourceWidth    int
 	SourceHeight   int
+	SourceName     string
 	Size           string
 	Crf            int
 	Proxy          bool
+	NoAudio        bool
 	Hardsubs       []Hardsub
 	StreamPosition int
 	UserRequests   []string
@@ -17,16 +24,26 @@ type Video struct {
 	FilterSetsar   string
 	FilterUnsharp  bool
 	FilterPad      bool
+	Filter_Complex *filterComplex
 }
 
-func NewVideo(width, height int, options ...VideoOption) Video {
+func NewVideo(path string, options ...VideoOption) Video {
 	v := defaultVideo()
-	v.SourceWidth = width
-	v.SourceHeight = height
+	v.SourceName = filepath.Base(path)
+	videoSize, err := getVideoSize(path)
+	if err != nil {
+		panic(fmt.Sprintf("не должно быть! %v", err))
+	}
+	v.SourceWidth = videoSize.width
+	v.SourceHeight = videoSize.height
 	for _, set := range options {
 		set(&v)
 	}
 	return v
+}
+
+func NameFromPath(path string) string {
+	return filepath.Base(path)
 }
 
 func (v Video) ToFilterComplex() *filterComplex {
@@ -69,6 +86,12 @@ func WithProxy(proxy bool) VideoOption {
 	}
 }
 
+func NoAudio(noAudio bool) VideoOption {
+	return func(v *Video) {
+		v.NoAudio = noAudio
+	}
+}
+
 func WithHardsub(hs Hardsub) VideoOption {
 	return func(v *Video) {
 		v.Hardsubs = append(v.Hardsubs, hs)
@@ -92,6 +115,11 @@ func fc_decimate(v Video) string {
 func fc_scale(v *Video) string {
 	switch v.Size {
 	case "HD":
+		if v.SourceWidth == 3840 && v.SourceHeight == 2160 {
+			v.FilterUnsharp = true
+			v.FilterPad = true
+			return "scale=1920:-2"
+		}
 		if v.SourceWidth == 1920 && v.SourceHeight == 1080 {
 			return ""
 		}
@@ -100,6 +128,7 @@ func fc_scale(v *Video) string {
 			v.FilterPad = true
 			return "scale=1920:-2"
 		}
+
 		return "??scale??"
 	default:
 		return "??scale??"
@@ -142,3 +171,34 @@ func fc_pad(v Video) string {
 	}
 	return ""
 }
+
+type videoSize struct {
+	width  int
+	height int
+}
+
+func getVideoSize(path string) (videoSize, error) {
+	mp := ump.NewProfile()
+	vals := []int{}
+	if err := mp.ConsumeFile(path); err != nil {
+		return videoSize{}, fmt.Errorf("failled to scan file: %v", path)
+	}
+	for _, stream := range mp.Streams {
+		switch stream.Codec_type {
+		default:
+			continue
+		case ump.CODEC_TYPE_VIDEO:
+			vals = append(vals, stream.Width, stream.Height)
+		}
+	}
+	switch len(vals) {
+	case 0:
+		return videoSize{}, fmt.Errorf("no video streams in %v", path)
+	case 2:
+		return videoSize{width: vals[0], height: vals[1]}, nil
+	default:
+		return videoSize{}, fmt.Errorf("multiple video streams in %v", path)
+	}
+}
+
+///mappings

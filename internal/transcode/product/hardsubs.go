@@ -1,6 +1,9 @@
 package product
 
-import "fmt"
+import (
+	"fmt"
+	"path/filepath"
+)
 
 type Hardsub struct {
 	filename       string
@@ -27,9 +30,9 @@ type Hardsub struct {
 	encoding       string
 }
 
-func NewHardsub(filename string, options ...HardsubOption) Hardsub {
+func NewHardsub(path string, options ...HardsubOption) Hardsub {
 	hs := defaultHardsub()
-	hs.filename = filename
+	hs.filename = filepath.Base(path)
 	for _, set := range options {
 		set(&hs)
 	}
