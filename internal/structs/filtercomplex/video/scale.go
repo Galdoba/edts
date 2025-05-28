@@ -72,16 +72,14 @@ func NoScale() ScaleOption {
 		s.omit = true
 	}
 }
-func With_Width(value int) ScaleOption {
+
+func ScaleOption_Size(width, height int) ScaleOption {
 	return func(s *Scale) {
-		s.Width = value
+		s.Width = width
+		s.Height = height
 	}
 }
-func With_Height(value int) ScaleOption {
-	return func(s *Scale) {
-		s.Height = value
-	}
-}
+
 func With_Eval(value string) ScaleOption {
 	return func(s *Scale) {
 		s.Eval = value

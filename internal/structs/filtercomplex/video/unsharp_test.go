@@ -3,7 +3,7 @@ package video
 import "testing"
 
 func TestUnsharp_String(t *testing.T) {
-	us1 := NewUnsharp(With_StandardValues())
+	us1 := NewUnsharp(UnsharpOption_StandardValues())
 	tests := []struct {
 		name string
 		us   *Unsharp

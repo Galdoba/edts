@@ -29,28 +29,28 @@ func (ss *Setsar) String() string {
 
 type SetsarOption func(*Setsar)
 
-func Square() SetsarOption {
+func SetsarOption_Square() SetsarOption {
 	return func(s *Setsar) {
 		s.Vertical = 1
 		s.Horisontal = 1
 	}
 }
 
-func SD_169() SetsarOption {
+func SetsarOption_SD_169() SetsarOption {
 	return func(s *Setsar) {
 		s.Horisontal = 64
 		s.Vertical = 45
 	}
 }
 
-func SD_43() SetsarOption {
+func SetsarOption_SD_43() SetsarOption {
 	return func(s *Setsar) {
 		s.Horisontal = 16
 		s.Vertical = 15
 	}
 }
 
-func Custom(hors, vert int) SetsarOption {
+func SetsarOption_Custom(hors, vert int) SetsarOption {
 	return func(s *Setsar) {
 		s.Horisontal = hors
 		s.Vertical = vert

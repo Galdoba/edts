@@ -74,7 +74,7 @@ func NewUnsharp(options ...UnsharpOption) Unsharp {
 type UnsharpOption func(*Unsharp)
 
 //Set filter's StandardValues
-func With_StandardValues() UnsharpOption {
+func UnsharpOption_StandardValues() UnsharpOption {
 	return func(u *Unsharp) {
 		//unsharp=3:3:0.3:3:3:0
 		u.Luma_msize_x = 3
@@ -90,63 +90,63 @@ func With_StandardValues() UnsharpOption {
 }
 
 //Set filter's Luma_msize_x
-func With_Luma_msize_x(value int) UnsharpOption {
+func UnsharpOption_Luma_msize_x(value int) UnsharpOption {
 	return func(u *Unsharp) {
 		u.Luma_msize_x = value
 	}
 }
 
 //Set filter's Luma_msize_y
-func With_Luma_msize_y(value int) UnsharpOption {
+func UnsharpOption_Luma_msize_y(value int) UnsharpOption {
 	return func(u *Unsharp) {
 		u.Luma_msize_y = value
 	}
 }
 
 //Set filter's Luma_amount
-func With_Luma_amount(value float64) UnsharpOption {
+func UnsharpOption_Luma_amount(value float64) UnsharpOption {
 	return func(u *Unsharp) {
 		u.Luma_amount = value
 	}
 }
 
 //Set filter's Chroma_msize_x
-func With_Chroma_msize_x(value int) UnsharpOption {
+func UnsharpOption_Chroma_msize_x(value int) UnsharpOption {
 	return func(u *Unsharp) {
 		u.Chroma_msize_x = value
 	}
 }
 
 //Set filter's Chroma_msize_y
-func With_Chroma_msize_y(value int) UnsharpOption {
+func UnsharpOption_Chroma_msize_y(value int) UnsharpOption {
 	return func(u *Unsharp) {
 		u.Chroma_msize_y = value
 	}
 }
 
 //Set filter's Chroma_amount
-func With_Chroma_amount(value float64) UnsharpOption {
+func UnsharpOption_Chroma_amount(value float64) UnsharpOption {
 	return func(u *Unsharp) {
 		u.Chroma_amount = value
 	}
 }
 
 //Set filter's Alpha_msize_x
-func With_Alpha_msize_x(value int) UnsharpOption {
+func UnsharpOption_Alpha_msize_x(value int) UnsharpOption {
 	return func(u *Unsharp) {
 		u.Alpha_msize_x = value
 	}
 }
 
 //Set filter's Alpha_msize_y
-func With_Alpha_msize_y(value int) UnsharpOption {
+func UnsharpOption_Alpha_msize_y(value int) UnsharpOption {
 	return func(u *Unsharp) {
 		u.Alpha_msize_y = value
 	}
 }
 
 //Set filter's Alpha_amount
-func With_Alpha_amount(value float64) UnsharpOption {
+func UnsharpOption_Alpha_amount(value float64) UnsharpOption {
 	return func(u *Unsharp) {
 		u.Alpha_amount = value
 	}

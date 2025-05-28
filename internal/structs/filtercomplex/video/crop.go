@@ -58,26 +58,20 @@ func (c *Crop) String() string {
 
 type CropOption func(*Crop)
 
-func CropOption_Width(value int) CropOption {
+func CropOption_Size(width, height int) CropOption {
 	return func(c *Crop) {
-		c.Width = value
+		c.Width = width
+		c.Height = height
 	}
 }
-func CropOption_Height(value int) CropOption {
+
+func CropOption_Offset(x, y int) CropOption {
 	return func(c *Crop) {
-		c.Height = value
+		c.X = x
+		c.Y = y
 	}
 }
-func CropOption_X(value int) CropOption {
-	return func(c *Crop) {
-		c.X = value
-	}
-}
-func CropOption_Y(value int) CropOption {
-	return func(c *Crop) {
-		c.Y = value
-	}
-}
+
 func CropOption_Keep_aspect(value int) CropOption {
 	return func(c *Crop) {
 		c.Keep_aspect = value

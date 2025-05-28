@@ -3,7 +3,7 @@ package video
 import "testing"
 
 func TestSetsar_String(t *testing.T) {
-	sq := NewSetsar(Square())
+	sq := NewSetsar(SetsarOption_Square())
 	tests := []struct {
 		name string
 		ss   *Setsar

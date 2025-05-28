@@ -6,7 +6,7 @@ import (
 
 func TestScale_String(t *testing.T) {
 	noScale := NewScale(NoScale())
-	sc1 := NewScale(With_Width(1920))
+	sc1 := NewScale(ScaleOption_Size(1920, 1080))
 	tests := []struct {
 		name string
 		sc   *Scale
@@ -18,9 +18,9 @@ func TestScale_String(t *testing.T) {
 			want: "",
 		}, // TODO: Add test cases.
 		{
-			name: "scale height",
+			name: "scale size",
 			sc:   &sc1,
-			want: "scale=1920:0",
+			want: "scale=1920:1080",
 		}, // TODO: Add test cases.
 	}
 	for _, tt := range tests {

@@ -3,7 +3,7 @@ package video
 import "testing"
 
 func TestCrop_String(t *testing.T) {
-	cr1 := NewCrop(CropOption_Width(1000), CropOption_Height(500), CropOption_X(250), CropOption_Y(125))
+	cr1 := NewCrop(CropOption_Size(1000, 500), CropOption_Offset(250, 125))
 	tests := []struct {
 		name string
 		c    *Crop
