@@ -1,4 +1,4 @@
-package filtercomplex
+package video
 
 import (
 	"testing"

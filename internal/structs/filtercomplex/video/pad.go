@@ -1,4 +1,4 @@
-package filtercomplex
+package video
 
 import (
 	"fmt"
@@ -92,12 +92,38 @@ func PadOption_Eval(value string) PadOption {
 	}
 }
 
-func PadOption_HD_Centered() PadOption {
+func PadOption_HD() PadOption {
 	return func(p *Pad) {
 		p.Width = 1920
 		p.Height = 1080
+	}
+}
+
+func PadOption_4K() PadOption {
+	return func(p *Pad) {
+		p.Width = 3840
+		p.Height = 2160
+	}
+}
+
+func PadOption_Centered() PadOption {
+	return func(p *Pad) {
 		p.X = -1
 		p.Y = -1
+	}
+}
+
+func PadOption_Horisontal() PadOption {
+	return func(p *Pad) {
+		p.X = 0
+		p.Y = -1
+	}
+}
+
+func PadOption_Vertical() PadOption {
+	return func(p *Pad) {
+		p.X = -1
+		p.Y = 0
 	}
 }
 
