@@ -21,7 +21,7 @@ func WithFilterCalls(calls ...FilterCall) *FilterComplex {
 	for _, modify := range calls {
 		modify(defaultCaller)
 	}
-	fc.addStatement([]string{"[videoIn]"}, []string{"[videoOut]"},
+	fc.addStatement([]string{"[unmapped_video_in]"}, []string{"[unmapped_video_out]"},
 		defaultCaller.filter[fv_Crop],
 		defaultCaller.filter[fv_Scale],
 		defaultCaller.filter[fv_Setsar],
@@ -29,7 +29,8 @@ func WithFilterCalls(calls ...FilterCall) *FilterComplex {
 		defaultCaller.filter[fv_Pad],
 		defaultCaller.filter[fv_Split],
 	)
-	fc.addStatement([]string{"[audioIn]"}, []string{"[audioOut]"},
+	fc.addStatement([]string{"[unmapped_audio_in]"}, []string{"[unmapped_audio_out]"},
+		defaultCaller.filter[fa_Amerge],
 		defaultCaller.filter[fa_Aresample],
 		defaultCaller.filter[fa_Atempo],
 		defaultCaller.filter[fa_Asplit],

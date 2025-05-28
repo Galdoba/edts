@@ -15,6 +15,7 @@ func TestWithFilterCalls(t *testing.T) {
 		Crop(video.CropOption_Size(1920, 800), video.CropOption_Offset(0, 0)),
 		DownScale_HD(),
 		Proxy(),
+		Amerge(),
 	)
 	fmt.Println(fc.String())
 }

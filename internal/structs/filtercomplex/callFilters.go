@@ -68,7 +68,7 @@ func Asplit(options ...audio.AsplitOption) FilterCall {
 func Amerge(options ...audio.AmergeOption) FilterCall {
 	return func(fc *filterCaller) {
 		if len(options) == 0 {
-			options = append(options, audio.NoAmerge())
+			options = append(options, audio.AmergeOption_Inputs(2))
 		}
 		a := audio.NewAmerge(options...)
 		defaultCaller.filter[fa_Amerge] = &a
