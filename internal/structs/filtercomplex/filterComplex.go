@@ -22,6 +22,7 @@ func WithFilterCalls(calls ...FilterCall) *FilterComplex {
 		modify(defaultCaller)
 	}
 	fc.addStatement([]string{"[unmapped_video_in]"}, []string{"[unmapped_video_out]"},
+		defaultCaller.filter[fv_Subtitle],
 		defaultCaller.filter[fv_Crop],
 		defaultCaller.filter[fv_Scale],
 		defaultCaller.filter[fv_Setsar],

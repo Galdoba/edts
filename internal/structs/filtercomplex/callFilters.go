@@ -13,6 +13,7 @@ const (
 	fa_Aresample = "aresample"
 	fa_Atempo    = "atempo"
 	fv_Split     = "split"
+	fv_Subtitle  = "subtitle"
 	fv_Crop      = "crop"
 	fv_Pad       = "pad"
 	fv_Scale     = "scale"
@@ -124,6 +125,16 @@ func Unsharp(options ...video.UnsharpOption) FilterCall {
 		}
 		a := video.NewUnsharp(options...)
 		defaultCaller.filter[fv_Unsharp] = &a
+	}
+}
+
+func Subtitle(options ...video.SubtitleOption) FilterCall {
+	return func(fc *filterCaller) {
+		if len(options) == 0 {
+			options = append(options, video.NoSubtitle())
+		}
+		a := video.NewSubtitle(options...)
+		defaultCaller.filter[fv_Subtitle] = &a
 	}
 }
 
