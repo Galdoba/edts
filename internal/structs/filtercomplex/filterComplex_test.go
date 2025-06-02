@@ -6,7 +6,6 @@ import (
 
 	"github.com/Galdoba/edts/internal/structs/filtercomplex/audio"
 	"github.com/Galdoba/edts/internal/structs/filtercomplex/video"
-	"github.com/Galdoba/edts/internal/structs/filtercomplex/video/hsubstyle"
 )
 
 func TestWithFilterCalls(t *testing.T) {
@@ -17,7 +16,7 @@ func TestWithFilterCalls(t *testing.T) {
 		DownScale_HD(),
 		Proxy(),
 		Amerge(),
-		Subtitle(video.SubtitleOption_Filename("/path/to/file.srt"), video.SubtitleOption_ForceStyleField(hsubstyle.Field_MarginV, "15")),
+		Subtitle(video.SubtitleOption_Filename("/path/to/file.srt")),
 	)
 	fmt.Println(fc.String())
 }
