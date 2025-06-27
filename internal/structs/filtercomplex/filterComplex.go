@@ -3,6 +3,8 @@ package filtercomplex
 import (
 	"fmt"
 	"strings"
+
+	"github.com/Galdoba/edts/internal/structs/filtercomplex/audio"
 )
 
 type FilterComplex struct {
@@ -63,8 +65,10 @@ func (fs *FC_Statement) String() string {
 		return s
 	}
 	for _, in := range fs.inMap {
+
 		s += in
 	}
+
 	for _, f := range fs.filters {
 		if f.String() == "" {
 			continue
@@ -75,6 +79,7 @@ func (fs *FC_Statement) String() string {
 	for _, out := range fs.outMap {
 		s += out
 	}
+
 	return s
 }
 
@@ -93,4 +98,60 @@ func (fc *FilterComplex) addStatement(in, out []string, stringers ...fmt.Stringe
 		statement.filters = append(statement.filters, stringer)
 	}
 	fc.Statements = append(fc.Statements, statement)
+}
+
+func OptionSetByTags(tags ...string) []FilterCall {
+	filters := []FilterCall{}
+	for _, tag := range tags {
+		switch tag {
+		case "hd", "4k":
+			filters = append(filters, Setsar())
+		case "scale_hd":
+			filters = append(filters, DownScale_HD())
+		case "amerge_2112":
+			filters = append(filters, Amerge(audio.AmergeOption_Inputs(2112)))
+		case "amerge_6":
+			filters = append(filters, Amerge(audio.AmergeOption_Inputs(6)))
+		case "amerge_2":
+			filters = append(filters, Amerge(audio.AmergeOption_Inputs(2)))
+		case "proxy":
+			filters = append(filters, Proxy())
+		case "direct mapping":
+			filters = append(filters, Aresample(audio.AresampleOption_SampleRate(48000)))
+		case "25_fps":
+			filters = append(filters, Atempo(audio.AtempoOption_Parameter(fps25)))
+		case "24_fps":
+			filters = append(filters, Atempo(audio.AtempoOption_Parameter(fps24)))
+		case "23.976_fps":
+			filters = append(filters, Atempo(audio.AtempoOption_Parameter(fps23_97)))
+		}
+	}
+	return filters
+}
+
+var fps25 = float64(25) / float64(25)
+var fps24 = float64(25) / float64(24)
+var fps23_97 = float64(25) / (float64(24000) / float64(1001))
+
+func (fc *FilterComplex) InjectMappings(ins []string, outs []string) error {
+	if len(fc.Statements) != len(outs) {
+		return fmt.Errorf("not equal mappings to filter_complex: (%v != %v)", len(fc.Statements), len(outs))
+	}
+	for i := range fc.Statements {
+		fc.Statements[i].inMap = SplitMappingDeclaration(ins[i])
+		fc.Statements[i].outMap = SplitMappingDeclaration(outs[i])
+	}
+	return nil
+}
+
+func SplitMappingDeclaration(s string) []string {
+	parts := strings.Split(s, "]")
+	result := []string{}
+	for i := range parts {
+		if parts[i] != "" {
+			parts[i] += "]"
+			result = append(result, parts[i])
+		}
+	}
+	return result
 }

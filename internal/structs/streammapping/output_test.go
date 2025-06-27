@@ -1,4 +1,4 @@
-package stereammapping
+package streammapping
 
 import (
 	"testing"
@@ -20,6 +20,16 @@ func TestOutputStream_String(t *testing.T) {
 			name: "video 42",
 			o:    &OutputStream{StreamType: ST_VIDEO, Index: 42, Layout: "", WithProxy: true},
 			want: "[video_42][video_42_proxy]",
+		},
+		{
+			name: "video 42 hd",
+			o:    &OutputStream{StreamType: ST_VIDEO, Index: 42, Layout: "", WithProxy: true, Tags: []string{"scale_hd"}},
+			want: "[video_42_hd][video_42_hd_proxy]",
+		},
+		{
+			name: "video 42 4k",
+			o:    &OutputStream{StreamType: ST_VIDEO, Index: 42, Layout: "", WithProxy: true, Tags: []string{"4k"}},
+			want: "[video_42_4k][video_42_4k_proxy]",
 		},
 		{
 			name: "audio 1",

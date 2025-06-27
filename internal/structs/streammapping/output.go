@@ -1,4 +1,4 @@
-package stereammapping
+package streammapping
 
 import (
 	"fmt"
@@ -30,11 +30,25 @@ type OutputStream struct {
 
 func (o *OutputStream) String() string {
 	body := o.StreamType
+	size := ""
+	for _, tag := range o.Tags {
+		if strings.Contains(tag, "hd") {
+			size = "hd"
+		}
+		if strings.Contains(tag, "4k") {
+			size = "4k"
+		}
+	}
 	switch body {
 	default:
 		return "undefined_output_stream"
 	case ST_VIDEO:
 		body = fmt.Sprintf("%v_%v", body, indexString(o.Index))
+		switch size {
+		default:
+			body += "_" + size
+		case "":
+		}
 	case ST_AUDIO:
 		body = fmt.Sprintf("%v_%v_%v", body, indexString(o.Index), o.Layout)
 	}
@@ -47,6 +61,30 @@ func (o *OutputStream) String() string {
 	default:
 		return fmt.Sprintf("[%v]", body)
 	}
+}
+
+func (o *OutputStream) Inputs() string {
+	return fmt.Sprintf("%v", strings.Join(ListInputMaps(o.inputs...), ""))
+}
+
+func (o *OutputStream) Bridge() (string, string) {
+	return fmt.Sprintf("%v", strings.Join(ListInputMaps(o.inputs...), "")), o.String()
+}
+
+func (o *OutputStream) OutMapsSeparated() []string {
+	complex := []string{fmt.Sprintf("%v", strings.Join(ListInputMaps(o.inputs...), "")), o.String()}
+	out := []string{}
+	for _, comp := range complex {
+		parts := strings.Split(comp, "][")
+		switch len(parts) {
+		case 1:
+			out = append(out, comp)
+		case 2:
+			out = append(out, parts[0]+"]")
+			out = append(out, "["+parts[1])
+		}
+	}
+	return out
 }
 
 func indexString(i int) string {
@@ -110,5 +148,44 @@ func audioPosibilities(inputs ...InputStream) []string {
 	if streamsByLayout["5.1"] >= 1 {
 		posibilities = append(posibilities, ST_AUDIO+"_"+LAYOUT_51)
 	}
+
 	return posibilities
+}
+
+func layoutToMapping(layout string) string {
+	switch layout {
+	case "5.1":
+		return LAYOUT_51
+	case "stereo":
+		return LAYOUT_STEREO
+	default:
+		return fmt.Sprintf("{unpammed:%v}", layout)
+	}
+}
+
+func Tags(outs ...OutputStream) []string {
+	tags := []string{}
+	for _, stream := range outs {
+		tags = appendUnique(tags, stream.Tags...)
+	}
+	return tags
+}
+
+func OutMaps(streams []OutputStream) []string {
+	out := []string{}
+	for _, stream := range streams {
+		_, o := stream.Bridge()
+		out = append(out, o)
+	}
+	return out
+}
+
+func InputFilePaths(streams []OutputStream) []string {
+	paths := []string{}
+	for _, stream := range streams {
+		for _, in := range stream.inputs {
+			paths = appendUnique(paths, in.Path)
+		}
+	}
+	return paths
 }

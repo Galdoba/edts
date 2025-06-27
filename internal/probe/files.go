@@ -29,6 +29,7 @@ type StreamInfo struct {
 	SameCodecTypeInFile int
 	Width               int
 	Height              int
+	Fps                 float64
 	Channels            int
 	Index               int
 	Position            int
@@ -49,6 +50,7 @@ func Streams(path string) ([]StreamInfo, error) {
 			SameCodecTypeInFile: sn,
 			Width:               -1,
 			Height:              -1,
+			Fps:                 -1,
 			Channels:            -1,
 			Index:               i,
 			Position:            -1,
@@ -58,6 +60,7 @@ func Streams(path string) ([]StreamInfo, error) {
 			streamInfo.Position = vn
 			streamInfo.Width = stream.Width
 			streamInfo.Height = stream.Height
+			streamInfo.Fps = stream.Fps()
 			vn++
 		case ump.CODEC_TYPE_AUDIO:
 			streamInfo.Position = an

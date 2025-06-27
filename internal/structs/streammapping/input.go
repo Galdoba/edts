@@ -1,6 +1,13 @@
-package stereammapping
+package streammapping
 
 import "fmt"
+
+const (
+	ProdType_FILM = "FLM"
+	ProdType_TRL  = "TRL"
+	ProdType_VID  = "video"
+	ProdType_AUD  = "audio"
+)
 
 type InputStream struct {
 	Path           string
@@ -8,6 +15,9 @@ type InputStream struct {
 	StreamType     string
 	StreamPosition int
 	ChannelLayout  string
+	Width          int
+	Height         int
+	Fps            float64
 }
 
 var NoInput = InputStream{FileIndex: -1, StreamType: "none", StreamPosition: -1}

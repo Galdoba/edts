@@ -1,9 +1,20 @@
-package stereammapping
+package streammapping
+
+import (
+	"fmt"
+	"math"
+)
 
 type InOutBridge struct {
 	Ins         []InputStream
 	Out         OutputStream
 	ProcessTags []string
+}
+
+func MappingCandidates(inputs []InputStream, tags ...string) ([]OutputStream, []OutputStream, error) {
+	vidCand := candidatesAudio(inputs, tags...)
+	audCand := candidatesAudio(inputs, tags...)
+	return vidCand, audCand, nil
 }
 
 func candidatesVideo(inputs []InputStream, tags ...string) []OutputStream {
@@ -13,14 +24,20 @@ func candidatesVideo(inputs []InputStream, tags ...string) []OutputStream {
 	asmap := inputSliceToMap(inputs)
 	for _, stream := range inputs {
 		if stream.StreamType == "v" && wideMatch(inputList, []string{stream.String()}) {
-			output = append(output, OutputStream{
+			out := OutputStream{
 				inputs:     []InputStream{asmap[stream.String()]},
 				StreamType: ST_VIDEO,
 				Index:      stream.StreamPosition,
 				Layout:     "",
 				WithProxy:  wideMatch(tags, []string{"proxy"}),
 				WithHS:     false,
-			})
+			}
+			tag := detectScale(stream)
+			if tag != "" {
+				out.Tags = append(out.Tags, tag)
+			}
+			out.Tags = append(out.Tags, fmt.Sprintf("%v_fps", stream.Fps))
+			output = append(output, out)
 		}
 	}
 	return output
@@ -74,7 +91,7 @@ func candidatesAudio(inputs []InputStream, tags ...string) []OutputStream {
 			Layout:     LAYOUT_51,
 			WithProxy:  wideMatch(tags, []string{"proxy"}),
 			WithHS:     false,
-			Tags:       []string{"amerge_6"},
+			Tags:       []string{"amerge_6", "internal_merge"},
 		})
 	}
 
@@ -96,7 +113,7 @@ func candidatesAudio(inputs []InputStream, tags ...string) []OutputStream {
 			Layout:     LAYOUT_51,
 			WithProxy:  wideMatch(tags, []string{"proxy"}),
 			WithHS:     false,
-			Tags:       []string{"amerge_6"},
+			Tags:       []string{"amerge_6", "internal_merge"},
 		})
 	}
 
@@ -118,7 +135,7 @@ func candidatesAudio(inputs []InputStream, tags ...string) []OutputStream {
 			Layout:     LAYOUT_51,
 			WithProxy:  wideMatch(tags, []string{"proxy"}),
 			WithHS:     false,
-			Tags:       []string{"amerge_6"},
+			Tags:       []string{"amerge_6", "external_merge"},
 		})
 	}
 	//merge_6m1
@@ -139,7 +156,7 @@ func candidatesAudio(inputs []InputStream, tags ...string) []OutputStream {
 			Layout:     LAYOUT_51,
 			WithProxy:  wideMatch(tags, []string{"proxy"}),
 			WithHS:     false,
-			Tags:       []string{"amerge_6"},
+			Tags:       []string{"amerge_6", "external_merge"},
 		})
 	}
 	//merge_2m
@@ -156,20 +173,21 @@ func candidatesAudio(inputs []InputStream, tags ...string) []OutputStream {
 			Layout:     LAYOUT_STEREO,
 			WithProxy:  wideMatch(tags, []string{"proxy"}),
 			WithHS:     false,
-			Tags:       []string{"amerge_stereo"},
+			Tags:       []string{"amerge_stereo", "internal_merge"},
 		})
 	}
 	if len(output) == 0 {
 		for _, stream := range inputs {
 			switch stream.ChannelLayout {
-			case LAYOUT_51, LAYOUT_STEREO:
+			case "5.1", "stereo":
 				output = append(output, OutputStream{
 					inputs:     []InputStream{asMap[stream.String()]},
 					StreamType: ST_AUDIO,
 					Index:      len(output),
-					Layout:     stream.ChannelLayout,
+					Layout:     layoutToMapping(stream.ChannelLayout),
 					WithProxy:  wideMatch(tags, []string{"proxy"}),
 					WithHS:     false,
+					Tags:       []string{"direct mapping"},
 				})
 			}
 		}
@@ -222,4 +240,31 @@ func allTrue(bools ...bool) bool {
 		}
 	}
 	return true
+}
+
+func detectScale(stream InputStream) string {
+	if stream.StreamType != "v" {
+		return ""
+	}
+	return scaleIF(stream.Width, stream.Height)
+}
+
+func scaleIF(w, h int) string {
+	if w == 1920 && h == 1080 {
+		return "hd"
+	}
+	if w == 3840 && h == 2160 {
+		return "4k"
+	}
+	evristicsX_HD := math.Abs(float64(1920 - w))
+	evristicsY_HD := math.Abs(float64(1080 - h))
+	evristicsX_4K := math.Abs(float64(3840 - w))
+	evristicsY_4K := math.Abs(float64(2160 - h))
+	evrHD := evristicsX_HD + evristicsY_HD
+	evr4K := evristicsX_4K + evristicsY_4K
+	switch evrHD > evr4K {
+	case true:
+		return "scale_4k"
+	}
+	return "scale_hd"
 }

@@ -1,4 +1,4 @@
-package stereammapping
+package streammapping
 
 import (
 	"fmt"
@@ -11,13 +11,11 @@ import (
 func assessInputs(paths ...string) ([]InputStream, error) {
 	mappedStreamData := make(map[string][]probe.StreamInfo)
 	for _, path := range paths {
-		fmt.Println("scan", path)
 		streams, err := probe.Streams(path)
 		if err != nil {
 			return nil, fmt.Errorf("failed to collect steam data: %v", err)
 		}
 		mappedStreamData[path] = streams
-		fmt.Println("done")
 	}
 	indexed, err := sortByTypeorder(paths, mappedStreamData)
 	if err != nil {
@@ -32,6 +30,9 @@ func assessInputs(paths ...string) ([]InputStream, error) {
 				StreamType:     mapTag(stream.Codec),
 				StreamPosition: stream.Position,
 				ChannelLayout:  layoutString(stream.Codec, stream.Channels),
+				Width:          stream.Width,
+				Height:         stream.Height,
+				Fps:            stream.Fps,
 			}
 			inpStreams = append(inpStreams, input)
 		}
@@ -84,8 +85,7 @@ func sortByTypeorder(paths []string, mappedStreamData map[string][]probe.StreamI
 	for _, path := range paths {
 		for _, stream := range mappedStreamData[path] {
 			if stream.Codec == ump.CODEC_TYPE_VIDEO && stream.SameCodecTypeInFile >= 0 {
-				indexed = append(indexed, path)
-				fmt.Println("add first")
+				indexed = appendUnique(indexed, path)
 				break
 			}
 		}
@@ -99,8 +99,7 @@ func sortByTypeorder(paths []string, mappedStreamData map[string][]probe.StreamI
 				continue files
 			case ump.CODEC_TYPE_AUDIO:
 				if stream.SameCodecTypeInFile == 1 {
-					indexed = append(indexed, path)
-					fmt.Println("add second")
+					indexed = appendUnique(indexed, path)
 					continue files
 				}
 
@@ -115,17 +114,34 @@ func sortByTypeorder(paths []string, mappedStreamData map[string][]probe.StreamI
 				break
 			case ump.CODEC_TYPE_SUBTITLE:
 				if stream.SameCodecTypeInFile > 0 {
-					fmt.Println("add third")
-					indexed = append(indexed, path)
+					indexed = appendUnique(indexed, path)
 					break
 				}
 			}
 		}
 	}
 	if len(indexed) != len(paths) {
-		fmt.Println(indexed)
-		fmt.Println(paths)
 		return nil, fmt.Errorf("files with indefined order detected")
 	}
 	return indexed, nil
+}
+
+func appendUnique[T any](slice []T, elements ...T) []T {
+	for _, element := range elements {
+		switch sliceContains(slice, element) {
+		case true:
+		case false:
+			slice = append(slice, element)
+		}
+	}
+	return slice
+}
+
+func sliceContains[T any](slice []T, element T) bool {
+	for _, inSlice := range slice {
+		if fmt.Sprintf("%v", element) == fmt.Sprintf("%v", inSlice) {
+			return true
+		}
+	}
+	return false
 }
