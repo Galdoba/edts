@@ -11,6 +11,12 @@ const (
 	Confirm   = 3
 )
 
+type Stack struct {
+	Models []*QuerryModel
+	Active int
+	Done   bool
+}
+
 type QuerryModel struct {
 	Header         Header
 	Tail           Tail
@@ -43,6 +49,14 @@ type QuerryModel struct {
 
 	ChosenSingle   *Item
 	ChosenMultiple []*Item
+}
+
+func NewQueryStack(models ...QuerryModel) Stack {
+	st := Stack{}
+	for _, m := range models {
+		st.Models = append(st.Models, &m)
+	}
+	return st
 }
 
 func New(options ...QuerryOption) QuerryModel {
@@ -86,4 +100,17 @@ func (qm *QuerryModel) Single() *Item {
 
 func (qm *QuerryModel) Multiple() []*Item {
 	return qm.ChosenMultiple
+}
+
+func (st *Stack) Chosen() map[int][]*Item {
+	chosen := make(map[int][]*Item)
+	for i, m := range st.Models {
+		switch m.ResponseMethod {
+		case Single:
+			chosen[i] = []*Item{m.ChosenSingle}
+		case Multiple:
+			chosen[i] = m.ChosenMultiple
+		}
+	}
+	return chosen
 }

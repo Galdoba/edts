@@ -11,8 +11,10 @@ const (
 	SERVICE_FILENAME_NORMALIZER = "edts-filename-normalizer-service"
 	SERVICE_SPREADSHEET_TRACKER = "edts-spreadsheet-tracker-service"
 	UTILITY_KVAL                = "edts-kval-utility"
+	UTILITY_GET                 = "edts-get"
 	UTILITY_EVENT_MANAGER       = "edts-event-manager"
 	UTILITY_SCRIPT_WRITER       = "edts-script-writer"
+	UTILITY_RENAMER             = "edts-renamer"
 )
 
 func Version(app string) string {
@@ -44,3 +46,5 @@ func AppsList() []string {
 		UTILITY_SCRIPT_WRITER,
 	}
 }
+
+var TableDB_Path = `c:\Users\pemaltynov\Programs\galdoba\edts\edts-spreadsheet-tracker-service\storage\spreadsheet_data.json`

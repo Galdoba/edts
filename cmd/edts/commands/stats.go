@@ -40,6 +40,7 @@ func GetStats(c *cli.Context) error {
 	es.eventsByPublisher = make(map[string]int)
 	es.eventsByType = make(map[string]int)
 	es.unresolvedEvents = make(map[string]int)
+	eventsRead := 0
 	for dirType, dirs := range eventDirs {
 		for _, dir := range dirs {
 			fi, err := os.ReadDir(dir)
@@ -54,6 +55,8 @@ func GetStats(c *cli.Context) error {
 					fmt.Println(err)
 					continue
 				}
+				eventsRead++
+				fmt.Printf("events read: %v\r", eventsRead)
 				es.eventsByPublisher[evFields[events.Key_EventPublisher]]++
 				es.eventsByType[evFields[events.Key_EventType]]++
 				switch dirType {
@@ -65,7 +68,7 @@ func GetStats(c *cli.Context) error {
 
 	}
 	//
-
+	fmt.Println("")
 	fmt.Println(es)
 	// list events directories
 	// count event files by type

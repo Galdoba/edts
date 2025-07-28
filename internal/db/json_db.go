@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/Galdoba/edts/internal/db/worksheet"
+	"github.com/Galdoba/edts/internal/definitions"
 	"github.com/Galdoba/edts/internal/structs/filedata"
 )
 
@@ -205,4 +206,8 @@ func ripKeyVal(str string) (string, string, error) {
 	}
 
 	return subs[1], subs[2], nil
+}
+
+func Worksheet() *Database {
+	return Create(definitions.TableDB_Path, TYPE_SPREADSHEET)
 }

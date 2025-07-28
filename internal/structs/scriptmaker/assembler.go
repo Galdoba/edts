@@ -118,7 +118,7 @@ func (sm *ScriptMaker) Script() string {
 	s := ""
 	s += fmt.Sprintf("ffmpeg ")
 	for _, declaration := range sm.Declarations {
-		s += fmt.Sprintf("-i %v \n", declaration)
+		s += fmt.Sprintf("-r 25 -i %v \n", declaration)
 	}
 	s += fmt.Sprintf(`-filter_complex "%v" `, sm.FC.String()) + "\n"
 
@@ -144,6 +144,9 @@ func (sm *ScriptMaker) Script() string {
 		}
 		s += line + "\n"
 	}
+	s = strings.ReplaceAll(s, "atempo=1.0416666666666667", "atempo=25/(24)")
+	s = strings.ReplaceAll(s, "atempo=1.0427083333333333", "atempo=25/(24000/1001)")
+	s = strings.ReplaceAll(s, "atempo=1[", "atempo=25/(25)[")
 
 	return s
 }

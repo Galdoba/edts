@@ -29,4 +29,16 @@ func TestScriptMaker_Script(t *testing.T) {
 		return
 	}
 	fmt.Println(sm.Script())
+
+	sm = New(
+		InputFiles(`\\192.168.31.4\buffer\IN\test_trl_in.mp4`),
+		ScriptType(`TRL`),
+		OutBase(`Test_trailer_out`),
+		Destination(`/mnt/pemaltynov/ROOT/EDIT/@trailers_temp`),
+	)
+	if err := sm.Make(); err != nil {
+		fmt.Println(err)
+		return
+	}
+	fmt.Println(sm.Script())
 }

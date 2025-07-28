@@ -137,6 +137,7 @@ func (fc *FilterComplex) InjectMappings(ins []string, outs []string) error {
 	if len(fc.Statements) != len(outs) {
 		return fmt.Errorf("not equal mappings to filter_complex: (%v != %v)", len(fc.Statements), len(outs))
 	}
+
 	for i := range fc.Statements {
 		fc.Statements[i].inMap = SplitMappingDeclaration(ins[i])
 		fc.Statements[i].outMap = SplitMappingDeclaration(outs[i])

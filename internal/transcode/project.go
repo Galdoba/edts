@@ -101,7 +101,8 @@ func edittingTarget(pubDate string) (string, error) {
 }
 
 const (
-	agMark = "Отметка для правильного считывания таблицы. НЕ УДАЛЯТЬ!!"
+	agMark  = "Отметка для правильного считывания таблицы. НЕ УДАЛЯТЬ!!"
+	eotMark = "конец таблицы"
 )
 
 func SheetRows(database *db.Database) ([]SheetRow, error) {
@@ -111,9 +112,10 @@ func SheetRows(database *db.Database) ([]SheetRow, error) {
 	}
 	rows := []SheetRow{}
 	agentMark := false
+	eot := false
 
 	//keyMap := make(map[string]int)
-	for i := 1; i < 5000; i++ {
+	for i := 1; i < 20000; i++ {
 		row := SheetRow{}
 		for _, column := range []string{"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O"} {
 			key := fmt.Sprintf("%v%v", column, i)
@@ -128,6 +130,10 @@ func SheetRows(database *db.Database) ([]SheetRow, error) {
 			if !agentMark && cell.Note == agMark {
 				agentMark = true
 			}
+			if cell.Note == eotMark {
+				eot = true
+			}
+
 			row.Cells = append(row.Cells, shCell)
 		}
 
@@ -136,9 +142,11 @@ func SheetRows(database *db.Database) ([]SheetRow, error) {
 			row.Cells = append(row.Cells, SheetCell{Text: row.Cells[13].Text})
 		case false:
 			row.Cells = append(row.Cells, SheetCell{Text: row.Cells[14].Text})
-
 		}
-
+		if eot {
+			break
+		}
+		fmt.Printf("  строк таблицы прочитано: %v\r", len(rows))
 		switch isEmpty(row) {
 		case true:
 			continue
